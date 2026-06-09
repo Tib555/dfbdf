@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шпаргалка по Математическому Анализу (2 курс)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #f3f4f6;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #1f2937; }
+        ::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6b7280; }
+
+        mjx-container[display="true"] {
+            overflow-x: auto;
+            overflow-y: hidden;
+            max-width: 100%;
+            padding-top: 0.5em;
+            padding-bottom: 0.5em;
+        }
+    </style>
+</head>
+<body class="text-gray-100 antialiased min-h-screen flex flex-col">
+
+    <header class="bg-gray-800 text-white shadow-md border-b border-gray-700">
+        <div class="max-w-4xl mx-auto px-4 py-6">
+            <h1 class="text-2xl md:text-3xl font-bold text-center">Математический анализ - 2 курс</h1>
+            <p class="text-gray-400 text-center mt-2 text-sm md:text-base">Все 18 билетов (включая дубликаты строго по фото)</p>
+        </div>
+    </header>
+
+    <main class="flex-grow w-full max-w-4xl mx-auto px-4 py-8">
+        <div id="topics-list-container" class="space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 border-b border-gray-700 pb-4 gap-4">
+                <h2 class="text-xl font-semibold text-gray-200">Список билетов:</h2>
+                <div class="relative w-full md:w-72">
+                    <input type="text" id="search-input" placeholder="Поиск по билетам..." class="w-full pl-10 pr-4 py-2 bg-gray-800 border border-gray-600 text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow placeholder-gray-500">
+                    <svg class="w-5 h-5 text-gray-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+            </div>
+
+            <div id="topics-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Карточки -->
+            </div>
+        </div>
+
+        <div id="answer-container" class="hidden fade-in bg-gray-800 p-6 md:p-8 rounded-lg shadow-lg border border-gray-700">
+            <button onclick="showTopicsList()" class="mb-6 flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Назад к списку
+            </button>
+            <h2 id="answer-title" class="text-2xl font-bold mb-4 text-gray-100"></h2>
+            <div id="answer-content" class="prose max-w-none text-gray-300 leading-relaxed space-y-4">
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-500 py-4 mt-auto border-t border-gray-800">
+        <div class="max-w-4xl mx-auto px-4 text-center text-sm">
+            &copy; 2026 Шпаргалка для физмата
+        </div>
+    </footer>
+
+    <script>
+        // === ТЕОРИЯ ===
+        const th = {
+            T14_1: "<strong>Сумма Дарбу:</strong> Пусть $D$ разбита на элементарные площадки $\\Delta S_i$. Пусть $m_i = \\inf f$, $M_i = \\sup f$ на $\\Delta S_i$. Нижняя сумма: $s = \\sum m_i \\Delta S_i$. Верхняя сумма: $S = \\sum M_i \\Delta S_i$.<br><strong>Свойства:</strong> 1) $s \\le I \\le S$. 2) При измельчении разбиения нижние суммы не убывают, а верхние не возрастают. 3) Любая нижняя сумма $\\le$ любой верхней суммы.<br><strong>Двукратные интегралы:</strong> Функция интегрируема, если $\\lim (S - s) = 0$.",
+            T14_2: "<strong>Условия сходимости (Теорема Дирихле):</strong> Если $f(x)$ кусочно-непрерывна и имеет конечное число экстремумов на периоде, её ряд Фурье сходится к $f(x)$ в точках непрерывности и к $\\frac{f(x+0)+f(x-0)}{2}$ в точках разрыва.<br><strong>Теорема Фейера:</strong> Средние арифметические частичных сумм ряда Фурье $\\sigma_n(x) = \\frac{S_0 + \\dots + S_{n-1}}{n}$ любой непрерывной периодической функции сходятся к ней <strong>равномерно</strong>.",
+            T14_3: "<strong>Первого рода (по длине дуги):</strong> $\\int_L f(x,y,z) ds$. Выражает массу кривой при заданной плотности $f$. <strong>Свойства:</strong> Не зависит от направления обхода ($\\int_{AB} = \\int_{BA}$), линеен, аддитивен.<br><strong>Второго рода (по координатам):</strong> $\\int_L P dx + Q dy + R dz$. Выражает работу векторного поля. <strong>Свойства:</strong> Зависит от ориентации (меняет знак при смене направления обхода).",
+            
+            T8_1: "Если несобственный интеграл $I(y) = \\int_a^\\infty f(x,y) dx$ сходится <strong>равномерно</strong>, то:<br>1. <strong>Переход к пределу:</strong> $\\lim_{y \\to y_0} \\int_a^\\infty f(x,y) dx = \\int_a^\\infty \\lim_{y \\to y_0} f(x,y) dx$.<br>2. <strong>Непрерывность:</strong> При непрерывной $f(x,y)$ функция $I(y)$ непрерывна.<br>3. <strong>Дифференцирование:</strong> $\\frac{d}{dy} \\int_a^\\infty f(x,y) dx = \\int_a^\\infty f'_y(x,y) dx$.<br>4. <strong>Интегрирование:</strong> $\\int_{y_1}^{y_2} dy \\int_a^\\infty f dx = \\int_a^\\infty dx \\int_{y_1}^{y_2} f dy$.",
+            T8_2: "Ряд Фурье: $f(x) \\sim \\frac{a_0}{2} + \\sum_{n=1}^\\infty ( a_n \\cos\\frac{n\\pi x}{l} + b_n \\sin\\frac{n\\pi x}{l} )$.<br><strong>Для четных функций:</strong> График симметричен относительно оси ОУ. Синусов в ряду нет ($b_n = 0$). Коэффициенты: $a_n = \\frac{2}{l} \\int_0^l f(x) \\cos\\frac{n\\pi x}{l} dx$.<br><strong>Для нечетных функций:</strong> Симметрия относительно начала координат. Косинусов и константы нет ($a_n = 0$). Коэффициенты: $b_n = \\frac{2}{l} \\int_0^l f(x) \\sin\\frac{n\\pi x}{l} dx$.",
+            T8_3: "Трехкратные интегралы применяются для вычисления:<br>1. <strong>Объема тела:</strong> $V = \\iiint_V dx dy dz$.<br>2. <strong>Массы тела</strong> (при плотности $\\mu$): $M = \\iiint_V \\mu dV$.<br>3. <strong>Координат центра масс:</strong> $x_c = \\frac{1}{M}\\iiint_V x \\mu dV$, аналогично для $y_c, z_c$.<br>4. <strong>Моментов инерции:</strong> например, относительно оси $Z$: $I_z = \\iiint_V (x^2+y^2)\\mu dV$.",
+
+            T16_1: "<strong>Свойства двукратных интегралов:</strong> Линейность, аддитивность по области, теорема об оценке ($mS \\le \\iint_D f dS \\le MS$), теорема о среднем значении.<br><strong>Класс интегрируемых функций:</strong> Функция интегрируема по Риману, если она <strong>ограничена</strong> в замкнутой области и непрерывна в ней почти всюду (т.е. множество точек разрыва имеет нулевую площадь, например, они лежат на конечном числе гладких кривых).",
+            T16_3: "<strong>Поверхностный интеграл второго рода:</strong> $\\iint_S P dy dz + Q dz dx + R dx dy$. Равен потоку векторного поля $\\vec{F} = (P, Q, R)$ через выбранную сторону поверхности $S$.<br><strong>Свойства:</strong> 1) <strong>Ориентированность:</strong> зависит от выбора стороны поверхности (при замене нормали $\\vec{n}$ на $-\\vec{n}$ интеграл меняет знак). 2) Линейность. 3) Аддитивность.",
+
+            T12_1: "Интеграл $I(y) = \\int_a^\\infty f(x,y) dx$ сходится <strong>равномерно</strong> на множестве $Y$, если для любого $\\varepsilon > 0$ существует $B(\\varepsilon)$ такое, что для всех $b > B$ и <strong>всех</strong> $y \\in Y$ выполняется $|\\int_b^\\infty f(x,y) dx| < \\varepsilon$.<br><strong>Признак Вейерштрасса:</strong> Если существует неотрицательная мажоранта $g(x)$ такая, что $|f(x,y)| \\le g(x)$ и $\\int_a^\\infty g(x) dx$ сходится, то исходный несобственный интеграл сходится абсолютно и равномерно.",
+            T12_2: "<strong>Вычисление:</strong> Сводится к двум повторным интегралам: $\\iint_D f dx dy = \\int_a^b dx \\int_{\\phi_1(x)}^{\\phi_2(x)} f dy$.<br><strong>Метод замены переменных:</strong> При переходе от $(x,y)$ к $(u,v)$ используется Якобиан перехода $J$. Формула: $\\iint_{D_{xy}} f(x,y) dx dy = \\iint_{D_{uv}} f(x(u,v), y(u,v)) |J| du dv$.",
+            T12_3: "<strong>Интеграл Дирихле:</strong> Позволяет записать частичную сумму ряда Фурье $S_n(x)$ в виде интеграла: $S_n(x) = \\frac{1}{\\pi} \\int_{-\\pi}^{\\pi} f(x+t) \\frac{\\sin(n+0.5)t}{2\\sin(t/2)} dt$.<br><strong>Принцип локализации Римана:</strong> Сходимость и сумма ряда Фурье в конкретной точке $x_0$ зависят <em>только</em> от поведения функции в сколь угодно малой окрестности этой точки.",
+
+            T19_1: "<strong>Криволинейный интеграл первого рода:</strong> $\\int_L f(x,y,z) ds$. Является пределом интегральной суммы по длинам дуг. Физический смысл: масса кривой при плотности $f$.<br><strong>Свойства:</strong> 1) Не зависит от направления обхода: $\\int_{AB} f ds = \\int_{BA} f ds$. 2) Линейность. 3) Аддитивность. 4) Если $f \\equiv 1$, интеграл равен длине дуги.",
+            T19_2: "<strong>Формула Грина:</strong> Связывает криволинейный интеграл по замкнутому контуру с двойным интегралом по области, которую этот контур ограничивает: $\\oint_L P dx + Q dy = \\iint_D ( \\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y} ) dx dy$.<br><strong>Связь интегралов I и II рода:</strong> Осуществляется через направляющие косинусы вектора касательной $\\vec{\\tau} = (\\cos\\alpha, \\cos\\beta, \\cos\\gamma)$: $\\int_L P dx + Q dy + R dz = \\int_L (P \\cos\\alpha + Q \\cos\\beta + R \\cos\\gamma) ds$.",
+            T19_3: "<strong>Неравенство Бесселя:</strong> Для любой интегрируемой с квадратом функции сумма квадратов её коэффициентов Фурье ограничена нормой самой функции: $\\frac{a_0^2}{2} + \\sum_{n=1}^\\infty (a_n^2 + b_n^2) \\le \\frac{1}{\\pi} \\int_{-\\pi}^{\\pi} f^2(x) dx$.<br><strong>Следствие:</strong> Коэффициенты Фурье стремятся к нулю: $a_n \\to 0, b_n \\to 0$ при $n \\to \\infty$.",
+
+            T17_1: "<strong>Поверхностный интеграл первого рода:</strong> $\\iint_S f(x,y,z) dS$. Физический смысл: масса поверхности при поверхностной плотности $f$.<br><strong>Свойства:</strong> 1) Не зависит от выбранной стороны поверхности (не ориентирован). 2) Линейность. 3) Аддитивность (интеграл по всей поверхности равен сумме интегралов по её частям). 4) Если $f \\equiv 1$, равен площади поверхности.",
+            T17_2: "<strong>Формула Стокса:</strong> Связывает циркуляцию векторного поля с потоком ротора: $\\oint_L P dx + Q dy + R dz = \\iint_S (\\frac{\\partial R}{\\partial y} - \\frac{\\partial Q}{\\partial z}) dy dz + (\\frac{\\partial P}{\\partial z} - \\frac{\\partial R}{\\partial x}) dz dx + (\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}) dx dy$.<br><strong>Формула Остроградского:</strong> Связывает поток через замкнутую поверхность с дивергенцией по объему: $\\oiint_S P dy dz + Q dz dx + R dx dy = \\iiint_V (\\frac{\\partial P}{\\partial x} + \\frac{\\partial Q}{\\partial y} + \\frac{\\partial R}{\\partial z}) dx dy dz$.",
+            T17_3: "<strong>Вычисление:</strong> Сводится к трехкратному повторному интегрированию по $x, y, z$.<br><strong>Замена переменных:</strong> При переходе от $(x,y,z)$ к $(u,v,w)$ интеграл умножается на модуль Якобиана перехода: $\\iiint_V f(x,y,z) dV = \\iiint_{V'} f(...) |J| du dv dw$. Наиболее частые замены: цилиндрические (Якобиан $r$) и сферические (Якобиан $\\rho^2\\sin\\theta$) координаты.",
+
+            T10_2: "<strong>Трехкратный интеграл:</strong> $\\iiint_V f(x,y,z) dV$. Обобщение интеграла на 3D-пространство. Определяется как предел интегральной суммы $\\sum f(x_i, y_i, z_i) \\Delta V_i$.<br><strong>Свойства:</strong> Линейность, аддитивность по объему, теорема о среднем. Вычисление сводится к последовательному интегрированию по трем переменным. Применяется для нахождения объемов и масс.",
+            T10_3: "<strong>Криволинейный интеграл второго рода:</strong> $\\int_L P dx + Q dy + R dz$. Равен работе векторного (силового) поля по перемещению материальной точки вдоль кривой $L$.<br><strong>Главное свойство:</strong> Ориентированность. При изменении направления обхода кривой на противоположное, интеграл меняет знак. Обладает линейностью и аддитивностью."
+        };
+
+        // === МАТЕМАТИКА (Решения без лишнего текста) ===
+        const ma = {
+            M14_4: `
+                $$\\iint_{(D)} (yx^3 + xy^3) dx dy = \\int_0^3 dx \\int_1^4 (yx^3 + xy^3) dy$$
+                $$= \\int_0^3 \\left( x^3 \\frac{y^2}{2} + x \\frac{y^4}{4} \\right) \\Bigg|_1^4 dx = \\int_0^3 \\left( x^3 \\left(\\frac{16}{2} - \\frac{1}{2}\\right) + x \\left(\\frac{256}{4} - \\frac{1}{4}\\right) \\right) dx$$
+                $$= \\int_0^3 \\left( \\frac{15}{2} x^3 + \\frac{255}{4} x \\right) dx = \\left( \\frac{15}{2} \\frac{x^4}{4} + \\frac{255}{4} \\frac{x^2}{2} \\right) \\Bigg|_0^3$$
+                $$= \\frac{15 \\cdot 81}{8} + \\frac{255 \\cdot 9}{8} = \\frac{1215 + 2295}{8} = \\frac{3510}{8} = \\frac{1755}{4}$$
+            `,
+            M14_5: `
+                $$a_0 = \\frac{1}{\\pi} \\int_{-\\pi}^\\pi |x| dx = \\frac{2}{\\pi} \\int_0^\\pi x dx = \\pi$$
+                $$a_n = \\frac{1}{\\pi} \\int_{-\\pi}^\\pi |x| \\cos(nx) dx = \\frac{2}{\\pi} \\int_0^\\pi x \\cos(nx) dx = \\frac{2}{\\pi} \\left( \\left[ \\frac{x}{n}\\sin(nx) \\right]_0^\\pi - \\int_0^\\pi \\frac{1}{n}\\sin(nx) dx \\right) = \\frac{2}{\\pi n^2} ((-1)^n - 1)$$
+                $$b_n = 0$$
+                $$f(x) = \\frac{\\pi}{2} + \\sum_{n=1}^\\infty \\frac{2((-1)^n - 1)}{\\pi n^2} \\cos(nx)$$
+            `,
+            M8_4: `
+                $$y = \\frac{x}{2} - 2 \\implies y' = \\frac{1}{2}, \\quad dl = \\sqrt{1 + (1/2)^2} dx = \\frac{\\sqrt{5}}{2} dx$$
+                $$x - y = x - \\left(\\frac{x}{2} - 2\\right) = \\frac{x+4}{2}$$
+                $$\\int_L \\frac{dl}{x-y} = \\int_0^4 \\frac{\\frac{\\sqrt{5}}{2} dx}{\\frac{x+4}{2}} = \\sqrt{5} \\int_0^4 \\frac{dx}{x+4} = \\sqrt{5} \\ln|x+4| \\Big|_0^4 = \\sqrt{5}(\\ln 8 - \\ln 4) = \\sqrt{5} \\ln 2$$
+            `,
+            M8_5: `
+                $$a_0 = \\frac{1}{\\pi} \\int_{-\\pi}^\\pi (x^3 + 2x - 1) dx = -2$$
+                $$a_n = \\frac{1}{\\pi} \\int_{-\\pi}^\\pi (x^3 + 2x - 1) \\cos(nx) dx = 0$$
+                $$b_n = \\frac{1}{\\pi} \\int_{-\\pi}^\\pi (x^3 + 2x - 1) \\sin(nx) dx = \\frac{2}{\\pi} \\int_0^\\pi (x^3 + 2x) \\sin(nx) dx$$
+                $$= \\frac{2}{\\pi} \\left( -\\frac{\\pi^3}{n}(-1)^n + \\frac{6\\pi}{n^3}(-1)^n - \\frac{2\\pi}{n}(-1)^n \\right) = 2(-1)^{n+1} \\left( \\frac{\\pi^2+2}{n} - \\frac{6}{n^3} \\right)$$
+                $$f(x) = -1 + \\sum_{n=1}^\\infty 2(-1)^{n+1} \\left( \\frac{\\pi^2+2}{n} - \\frac{6}{n^3} \\right) \\sin(nx)$$
+            `,
+            M16_4: `
+                $$\\int_1^5 dx \\int_3^6 (ye^x + xy^3) dy = \\int_1^5 \\left( \\frac{y^2}{2}e^x + x\\frac{y^4}{4} \\right) \\Bigg|_3^6 dx$$
+                $$= \\int_1^5 \\left( \\frac{27}{2}e^x + \\frac{1215}{4}x \\right) dx = \\left( \\frac{27}{2}e^x + \\frac{1215}{8}x^2 \\right) \\Bigg|_1^5$$
+                $$= \\frac{27}{2}(e^5 - e) + \\frac{1215}{8}(25 - 1) = \\frac{27}{2}(e^5 - e) + 3645$$
+            `,
+            M16_5: `
+                $$a_0 = \\frac{2}{\\pi} \\int_0^\\pi (x^2 + 5) dx = \\frac{2\\pi^2}{3} + 10$$
+                $$a_n = \\frac{2}{\\pi} \\int_0^\\pi (x^2 + 5) \\cos(nx) dx = \\frac{4(-1)^n}{n^2}$$
+                $$b_n = 0$$
+                $$f(x) = \\frac{\\pi^2}{3} + 5 + \\sum_{n=1}^\\infty \\frac{4(-1)^n}{n^2} \\cos(nx)$$
+            `,
+            M12_4: `
+                $$a_0 = 0, \\quad a_n = 0$$
+                $$b_n = \\frac{2}{\\pi} \\int_0^\\pi x \\sin(nx) dx = \\frac{2(-1)^{n+1}}{n}$$
+                $$f(x) = \\sum_{n=1}^\\infty \\frac{2(-1)^{n+1}}{n} \\sin(nx)$$
+            `,
+            M12_5: `
+                $$u = x^2y, \\quad v = y-x$$
+                $$\\frac{\\partial(u,v)}{\\partial(x,y)} = \\begin{vmatrix} 2xy & x^2 \\\\ -1 & 1 \\end{vmatrix} = x(x+2y) \\implies |J| = \\frac{1}{x(x+2y)}$$
+                $$\\frac{x^3 - 3xy^2 + 2y^3}{xy} = \\frac{(x-y)^2(x+2y)}{xy}$$
+                $$\\iint_{D} \\dots dx dy = \\iint_{D'} \\frac{(x-y)^2(x+2y)}{xy} \\frac{1}{x(x+2y)} du dv = \\iint_{D'} \\frac{(x-y)^2}{x^2y} du dv$$
+                $$= \\iint_{D'} \\frac{v^2}{u} du dv = \\int_{-1}^1 v^2 dv \\int_1^4 \\frac{du}{u} = \\left[ \\frac{v^3}{3} \\right]_{-1}^1 [\\ln u]_1^4 = \\frac{2}{3} \\ln 4 = \\frac{4}{3} \\ln 2$$
+            `,
+            M19_4: `
+                $$y = 2x, \\quad x \\in [0,1] \\implies ds = \\sqrt{1+4} dx = \\sqrt{5} dx$$
+                $$\\int_0^1 \\frac{\\sqrt{5}dx}{\\sqrt{x^2+4x^2+4}} = \\int_0^1 \\frac{\\sqrt{5}dx}{\\sqrt{5x^2+4}} = \\int_0^1 \\frac{d(\\sqrt{5}x)}{\\sqrt{(\\sqrt{5}x)^2+4}}$$
+                $$= \\ln |\\sqrt{5}x + \\sqrt{5x^2+4}| \\Big|_0^1 = \\ln(\\sqrt{5}+3) - \\ln 2 = \\ln\\frac{3+\\sqrt{5}}{2}$$
+            `,
+            M19_5: `
+                $$a_5 = 1, \\quad a_0=0, a_n=0 \\text{ (при } n \\neq 5), b_n=0$$
+                $$f(x) = \\cos(5x)$$
+            `,
+            M17_4: `
+                $$\\frac{x}{a} + \\frac{y}{b} = 1 \\implies y = b\\left(1 - \\frac{x}{a}\\right), \\quad dy = -\\frac{b}{a} dx$$
+                $$x \\in [a, 0] \\quad (\\text{от } A \\text{ к } B)$$
+                $$\\int_{AB} x dy = \\int_a^0 x \\left(-\\frac{b}{a}\\right) dx = \\frac{b}{a} \\int_0^a x dx = \\frac{b}{a} \\left[ \\frac{x^2}{2} \\right]_0^a = \\frac{ab}{2}$$
+            `,
+            M17_5: `
+                $$b_2 = 1, \\quad a_0=0, a_n=0, b_n=0 \\text{ (при } n \\neq 2)$$
+                $$f(x) = \\sin(2x)$$
+            `,
+            M10_4: `
+                $$\\int_1^2 dx \\int_3^4 dy \\int_2^5 (x^3 y z + x y z^3 - x y^2 z) dz = \\int_1^2 x dx \\int_3^4 y dy \\int_2^5 z(x^2 + z^2 - y) dz$$
+                $$= \\int_1^2 x dx \\int_3^4 y \\left[ (x^2-y)\\frac{z^2}{2} + \\frac{z^4}{4} \\right]_2^5 dy = \\int_1^2 x dx \\int_3^4 y \\left( (x^2-y)\\frac{21}{2} + \\frac{609}{4} \\right) dy$$
+                $$= \\int_1^2 x \\left[ \\frac{21}{2}x^2 \\frac{y^2}{2} - \\frac{21}{2}\\frac{y^3}{3} + \\frac{609}{4}\\frac{y^2}{2} \\right]_3^4 dx = \\int_1^2 x \\left( \\frac{147}{4}x^2 - \\frac{259}{2} + \\frac{4263}{8} \\right) dx$$
+                $$= \\int_1^2 \\left( \\frac{147}{4}x^3 + \\frac{3227}{8}x \\right) dx = \\left( \\frac{147}{16}x^4 + \\frac{3227}{16}x^2 \\right) \\Bigg|_1^2$$
+                $$= \\frac{147}{16}(15) + \\frac{3227}{16}(3) = \\frac{2205 + 9681}{16} = \\frac{11886}{16} = \\frac{5943}{8}$$
+            `,
+            M10_5: `
+                $$b_n = 0 \\quad (\\text{функция четная})$$
+                $$a_0 = \\frac{2}{\\pi} \\int_0^\\pi x \\sin(3x) dx = \\frac{2}{3}$$
+                $$a_n = \\frac{1}{\\pi} \\int_0^\\pi x (\\sin((3+n)x) + \\sin((3-n)x)) dx = \\frac{6(-1)^n}{9-n^2} \\quad (n \\neq 3)$$
+                $$a_3 = \\frac{2}{\\pi} \\int_0^\\pi x \\frac{\\sin(6x)}{2} dx = \\frac{1}{\\pi} \\left[ -x\\frac{\\cos(6x)}{6} \\Big|_0^\\pi + \\int_0^\\pi \\frac{\\cos(6x)}{6} dx \\right] = -\\frac{1}{6}$$
+                $$f(x) = \\frac{1}{3} - \\frac{1}{6}\\cos(3x) + \\sum_{n=1, n \\neq 3}^\\infty \\frac{6(-1)^n}{9-n^2} \\cos(nx)$$
+            `
+        };
+
+        // === ОПРЕДЕЛЕНИЕ БИЛЕТОВ (Заголовки вопросов) ===
+        const q14 = [
+            "Двукратные интегралы. Сумма Дарбу и их свойства.", th.T14_1,
+            "Сходимость рядов Фурье. Теорема Фейера.", th.T14_2,
+            "Криволинейный интеграл первого и второго рода.", th.T14_3,
+            "Решить: $\\iint_{(D)} (yx^3 + xy^3) dx dy; (D) = \\{0 \\le x \\le 3; 1 \\le y \\le 4\\}$", ma.M14_4,
+            "Разложить $f(x) = |x|$ в ряд Фурье $[-\\pi; \\pi]$", ma.M14_5
+        ];
+        
+        const q8 = [
+            "Функциональные свойства несобственных интегралов, зависящие от параметров...", th.T8_1,
+            "Ряд Фурье для четных и нечетных функций.", th.T8_2,
+            "Приложение трехкратных интегралов в решении примеров.", th.T8_3,
+            "Найти: $\\int_L \\frac{dl}{x-y}; L = \\{y = \\frac{x}{2} - 2\\}$ между $A(0,-2), D(4,0)$", ma.M8_4,
+            "Разложить функцию $f(x) = x^3 + 2x - 1, [-\\pi; \\pi]$ в ряд Фурье.", ma.M8_5
+        ];
+
+        const q16 = [
+            "Свойства двукратных интегралов. Класс интегрируемых функций.", th.T16_1,
+            "Применение трехкратных интегралов в решении примеров.", th.T8_3,
+            "Поверхностный интеграл второго рода и его свойства.", th.T16_3,
+            "Решить: $\\iint_{(D)} (ye^x + xy^3) dx dy; (D) = \\{1 \\le x \\le 5; 3 \\le y \\le 6\\}$", ma.M16_4,
+            "Разложить функцию $f(x) = x^2 + 5, [-\\pi; \\pi]$ в ряд Фурье.", ma.M16_5
+        ];
+
+        const q12 = [
+            "Несобственные интегралы, зависящие от параметров и их равномерная сходимость...", th.T12_1,
+            "Вычисление двукратных интегралов. Метод замены переменных...", th.T12_2,
+            "Интеграл Дирихле. Принцип локализации.", th.T12_3,
+            "Разложить функцию $f(x) = x$ в ряд Фурье $x \\in [-\\pi; \\pi]$", ma.M12_4,
+            "Найти: $\\iint_{(D)} \\frac{x^3 - 3xy^2 + 2y^3}{xy} dx dy; y=1/x^2, y=4/x^2, y=x-1, y=x+1$", ma.M12_5
+        ];
+
+        const q19 = [
+            "Криволинейный интеграл первого рода и его свойства.", th.T19_1,
+            "Формула Грина и его приложение. Связь между криволинейным интегралом I и II рода.", th.T19_2,
+            "Неравенство Бесселя. Функциональные свойства сходящихся рядов Фурье.", th.T19_3,
+            "Найти: $\\int_{AB} \\frac{1}{\\sqrt{x^2+y^2+4}} ds; AB=\\{A(0,0); B(1,2)\\}$", ma.M19_4,
+            "Разложить функцию $f(x) = \\cos 5x, [-\\pi; \\pi]$ в ряд Фурье.", ma.M19_5
+        ];
+
+        const q17 = [
+            "Поверхностный интеграл первого рода и его свойства.", th.T17_1,
+            "Формула Стокса и Остроградского.", th.T17_2,
+            "Вычисление трехкратных интегралов. Метод замены переменных.", th.T17_3,
+            "Найти: $\\int_{AB} x dy$; $AB$ часть отрезка $x/a + y/b = 1$, между $(a,0)$ и $(0,b)$", ma.M17_4,
+            "Разложить функцию $f(x) = \\sin 2x, [-\\pi; \\pi]$ в ряд Фурье.", ma.M17_5
+        ];
+
+        const q10 = [
+            "Функциональные свойства несобственных интегралов, зависящие от параметров...", th.T8_1,
+            "Трехкратный интеграл.", th.T10_2,
+            "Криволинейный интеграл второго рода и его свойства.", th.T10_3,
+            "Решить: $\\iiint_{(V)} (zyx^3 + xyz^3 - xzy^2) dx dy dz; (V) = \\{1 \\le x \\le 2; 3 \\le y \\le 4; 2 \\le z \\le 5\\}$", ma.M10_4,
+            "Разложить функцию $f(x) = x \\sin 3x, [-\\pi; \\pi]$ в ряд Фурье.", ma.M10_5
+        ];
+
+        // Функция-генератор разметки билета
+        function createTicket(num, q1, a1, q2, a2, q3, a3, q4, a4, q5, a5) {
+            return {
+                id: "ticket-" + Math.random().toString(36).substr(2, 9),
+                title: "Билет " + num,
+                content: `
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-xl font-bold text-blue-400 mb-2">1. ${q1}</h3>
+                            <p>${a1}</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-blue-400 mb-2">2. ${q2}</h3>
+                            <p>${a2}</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-blue-400 mb-2">3. ${q3}</h3>
+                            <p>${a3}</p>
+                        </div>
+                        <div class="bg-gray-900 p-4 rounded-lg border border-gray-700 overflow-x-auto">
+                            <h3 class="text-xl font-bold text-green-400 mb-4">4. ${q4}</h3>
+                            ${a4}
+                        </div>
+                        <div class="bg-gray-900 p-4 rounded-lg border border-gray-700 overflow-x-auto">
+                            <h3 class="text-xl font-bold text-green-400 mb-4">5. ${q5}</h3>
+                            ${a5}
+                        </div>
+                    </div>
+                `
+            };
+        }
+
+        // === ПОЛНЫЙ СПИСОК ИЗ 18 БИЛЕТОВ ===
+        // Формируется строго по каждому присланному вами фото
+        const topicsData = [
+            // Первая пачка (10 фото)
+            createTicket(14, ...q14),
+            createTicket(8, ...q8),
+            createTicket(16, ...q16),
+            createTicket(8, ...q8),
+            createTicket(12, ...q12),
+            createTicket(8, ...q8),
+            createTicket(19, ...q19),
+            createTicket(18, ...q8), // Вопросы 18 совпадают с 8
+            createTicket(6, ...q16), // Вопросы 6 совпадают с 16
+            createTicket(20, ...q10), // Вопросы 20 совпадают с 10
+            
+            // Вторая пачка (8 фото)
+            createTicket(17, ...q17),
+            createTicket(10, ...q10),
+            createTicket(9, ...q19), // Вопросы 9 совпадают с 19
+            createTicket(14, ...q14),
+            createTicket(10, ...q10),
+            createTicket(14, ...q14),
+            createTicket(21, ...q19), // Вопросы 21 совпадают с 19
+            createTicket(22, ...q10)  // Вопросы 22 совпадают с 10
+        ];
+
+        // Получаем элементы DOM
+        const topicsListContainer = document.getElementById('topics-list-container');
+        const topicsGrid = document.getElementById('topics-grid');
+        const answerContainer = document.getElementById('answer-container');
+        const answerTitle = document.getElementById('answer-title');
+        const answerContent = document.getElementById('answer-content');
+        const searchInput = document.getElementById('search-input');
+
+        function renderTopics(filterText = '') {
+            topicsGrid.innerHTML = '';
+            const filteredTopics = topicsData.filter(topic => 
+                topic.title.toLowerCase().includes(filterText.toLowerCase()) || 
+                topic.content.toLowerCase().includes(filterText.toLowerCase())
+            );
+
+            if (filteredTopics.length === 0) {
+                topicsGrid.innerHTML = '<div class="col-span-1 md:col-span-2 text-center py-8 text-gray-500">Билеты не найдены.</div>';
+                return;
+            }
+
+            filteredTopics.forEach((topic, index) => {
+                const card = document.createElement('div');
+                card.className = 'bg-gray-800 p-4 rounded-lg shadow-sm border border-gray-700 hover:shadow-md hover:border-blue-500 transition-all cursor-pointer flex items-center justify-between group';
+                card.onclick = () => showAnswer(topic.id);
+
+                const titleSpan = document.createElement('span');
+                titleSpan.className = 'text-gray-200 font-medium group-hover:text-blue-400 transition-colors line-clamp-2';
+                // Добавляем порядковый номер в скобках, чтобы отличать дубликаты визуально, но имя билета остается точным
+                titleSpan.textContent = `${topic.title} (запись ${index + 1})`;
+
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'text-gray-500 group-hover:text-blue-400 ml-2 flex-shrink-0';
+                iconDiv.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>';
+
+                card.appendChild(titleSpan);
+                card.appendChild(iconDiv);
+                topicsGrid.appendChild(card);
+            });
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                renderTopics(e.target.value);
+            });
+        }
+
+        function showAnswer(topicId) {
+            const topic = topicsData.find(t => t.id === topicId);
+            if (!topic) return;
+
+            if (window.MathJax) {
+                answerTitle.innerHTML = topic.title;
+                answerContent.innerHTML = topic.content;
+                window.MathJax.typesetPromise([answerContainer]).catch((err) => console.log('MathJax error: ', err));
+            } else {
+                 answerTitle.innerHTML = topic.title;
+                 answerContent.innerHTML = topic.content;
+            }
+
+            topicsListContainer.classList.add('hidden');
+            answerContainer.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function showTopicsList() {
+            answerContainer.classList.add('hidden');
+            topicsListContainer.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        window.onload = () => {
+            renderTopics();
+        };
+    </script>
+    
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+          }
+        };
+    </script>
+</body>
+</html>
